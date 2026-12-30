@@ -215,6 +215,9 @@ export class ObjectVersionControl<T> {
         snapshots: [],
       }
     }
+    // Nothing is known on the other side (e.g. it was cloned while empty),
+    // so every commit is new to it.
+    if (knownHead === null) return this.base.getFullSyncItems()
     return this.getSyncItemsBetween(this.head, knownHead)
   }
 
