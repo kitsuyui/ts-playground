@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-31T10:46:23.529Z",
+  "generated_at": "2026-12-31T10:52:11.841Z",
   "repository": "kitsuyui/ts-playground",
   "default_branch": "main",
   "publish_branch": "gh-build-size-assets",
   "event_name": "push",
   "base_label": "main",
-  "base_reference": "da6b98ec725dbd095b97eba19983995ff7127d94",
+  "base_reference": "d8b6d30c85132aa0c5fb4473470ba33616c8a96b",
   "head_label": "main",
-  "head_reference": "d8b6d30c85132aa0c5fb4473470ba33616c8a96b",
+  "head_reference": "3945ad0d30723d3c34ca78d05016e19bdcd28775",
   "targets": [
     {
       "id": "total",

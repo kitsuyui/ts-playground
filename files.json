@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-31T10:46:23.530Z",
+  "generated_at": "2026-12-31T10:52:11.842Z",
   "repository": "kitsuyui/ts-playground",
   "default_branch": "main",
   "publish_branch": "gh-build-size-assets",
   "event_name": "push",
-  "head_reference": "d8b6d30c85132aa0c5fb4473470ba33616c8a96b",
+  "head_reference": "3945ad0d30723d3c34ca78d05016e19bdcd28775",
   "files": [
     {
       "path": "packages/bits128/dist/bits.cjs",
