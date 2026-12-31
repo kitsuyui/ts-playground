@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-31T10:52:11.841Z",
+  "generated_at": "2026-12-31T10:53:43.327Z",
   "repository": "kitsuyui/ts-playground",
   "default_branch": "main",
   "publish_branch": "gh-build-size-assets",
   "event_name": "push",
   "base_label": "main",
-  "base_reference": "d8b6d30c85132aa0c5fb4473470ba33616c8a96b",
+  "base_reference": "3945ad0d30723d3c34ca78d05016e19bdcd28775",
   "head_label": "main",
-  "head_reference": "3945ad0d30723d3c34ca78d05016e19bdcd28775",
+  "head_reference": "b28c9aeee9cb2b22ad5e6be6725f4f051f126c92",
   "targets": [
     {
       "id": "total",
@@ -359,19 +359,19 @@
       "commentable": true,
       "sizes": {
         "raw": {
-          "current": 491675,
+          "current": 492577,
           "base": 491675,
-          "delta": 0
+          "delta": 902
         },
         "gzip": {
-          "current": 186257,
+          "current": 186544,
           "base": 186257,
-          "delta": 0
+          "delta": 287
         },
         "brotli": {
-          "current": 159876,
+          "current": 160140,
           "base": 159876,
-          "delta": 0
+          "delta": 264
         }
       },
       "violations": [],
@@ -950,19 +950,19 @@
       "commentable": true,
       "sizes": {
         "raw": {
-          "current": 134142,
+          "current": 135044,
           "base": 134142,
-          "delta": 0
+          "delta": 902
         },
         "gzip": {
-          "current": 44159,
+          "current": 44446,
           "base": 44159,
-          "delta": 0
+          "delta": 287
         },
         "brotli": {
-          "current": 38228,
+          "current": 38492,
           "base": 38228,
-          "delta": 0
+          "delta": 264
         }
       },
       "violations": [],

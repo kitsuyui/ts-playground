@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-31T10:52:11.842Z",
+  "generated_at": "2026-12-31T10:53:43.327Z",
   "repository": "kitsuyui/ts-playground",
   "default_branch": "main",
   "publish_branch": "gh-build-size-assets",
   "event_name": "push",
-  "head_reference": "3945ad0d30723d3c34ca78d05016e19bdcd28775",
+  "head_reference": "b28c9aeee9cb2b22ad5e6be6725f4f051f126c92",
   "files": [
     {
       "path": "packages/bits128/dist/bits.cjs",
@@ -1881,17 +1881,17 @@
     {
       "path": "packages/object-version-control/dist/core.cjs",
       "sizes": {
-        "raw": 3167,
-        "gzip": 1108,
-        "brotli": 978
+        "raw": 3263,
+        "gzip": 1140,
+        "brotli": 1013
       }
     },
     {
       "path": "packages/object-version-control/dist/core.cjs.map",
       "sizes": {
-        "raw": 13446,
-        "gzip": 3797,
-        "brotli": 3365
+        "raw": 13801,
+        "gzip": 3910,
+        "brotli": 3468
       }
     },
     {
@@ -1913,17 +1913,17 @@
     {
       "path": "packages/object-version-control/dist/core.js",
       "sizes": {
-        "raw": 3087,
-        "gzip": 1057,
-        "brotli": 947
+        "raw": 3183,
+        "gzip": 1086,
+        "brotli": 974
       }
     },
     {
       "path": "packages/object-version-control/dist/core.js.map",
       "sizes": {
-        "raw": 13326,
-        "gzip": 3765,
-        "brotli": 3327
+        "raw": 13681,
+        "gzip": 3878,
+        "brotli": 3426
       }
     },
     {

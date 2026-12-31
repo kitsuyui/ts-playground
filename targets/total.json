@@ -1877,17 +1877,17 @@
     {
       "path": "packages/object-version-control/dist/core.cjs",
       "sizes": {
-        "raw": 3167,
-        "gzip": 1108,
-        "brotli": 978
+        "raw": 3263,
+        "gzip": 1140,
+        "brotli": 1013
       }
     },
     {
       "path": "packages/object-version-control/dist/core.cjs.map",
       "sizes": {
-        "raw": 13446,
-        "gzip": 3797,
-        "brotli": 3365
+        "raw": 13801,
+        "gzip": 3910,
+        "brotli": 3468
       }
     },
     {
@@ -1909,17 +1909,17 @@
     {
       "path": "packages/object-version-control/dist/core.js",
       "sizes": {
-        "raw": 3087,
-        "gzip": 1057,
-        "brotli": 947
+        "raw": 3183,
+        "gzip": 1086,
+        "brotli": 974
       }
     },
     {
       "path": "packages/object-version-control/dist/core.js.map",
       "sizes": {
-        "raw": 13326,
-        "gzip": 3765,
-        "brotli": 3327
+        "raw": 13681,
+        "gzip": 3878,
+        "brotli": 3426
       }
     },
     {
@@ -2724,8 +2724,8 @@
     }
   ],
   "totals": {
-    "raw": 491675,
-    "gzip": 186257,
-    "brotli": 159876
+    "raw": 492577,
+    "gzip": 186544,
+    "brotli": 160140
   }
 }

@@ -1,8 +1,8 @@
 # gh-build-size report
 
 - Repository: **kitsuyui/ts-playground**
-- Head: `3945ad0d30723d3c34ca78d05016e19bdcd28775`
-- Generated at: 2026-12-31T10:52:11.842Z
+- Head: `b28c9aeee9cb2b22ad5e6be6725f4f051f126c92`
+- Generated at: 2026-12-31T10:53:43.327Z
 
 | File | Raw | Gzip | Brotli |
 | --- | ---: | ---: | ---: |
@@ -240,12 +240,12 @@
 | `packages/object-version-control/dist/automerge.d.ts` | 831 B | 351 B | 283 B |
 | `packages/object-version-control/dist/automerge.js` | 694 B | 429 B | 388 B |
 | `packages/object-version-control/dist/automerge.js.map` | 4,141 B | 1,429 B | 1,269 B |
-| `packages/object-version-control/dist/core.cjs` | 3,167 B | 1,108 B | 978 B |
-| `packages/object-version-control/dist/core.cjs.map` | 13,446 B | 3,797 B | 3,365 B |
+| `packages/object-version-control/dist/core.cjs` | 3,263 B | 1,140 B | 1,013 B |
+| `packages/object-version-control/dist/core.cjs.map` | 13,801 B | 3,910 B | 3,468 B |
 | `packages/object-version-control/dist/core.d.cts` | 4,183 B | 1,262 B | 1,072 B |
 | `packages/object-version-control/dist/core.d.ts` | 4,181 B | 1,260 B | 1,073 B |
-| `packages/object-version-control/dist/core.js` | 3,087 B | 1,057 B | 947 B |
-| `packages/object-version-control/dist/core.js.map` | 13,326 B | 3,765 B | 3,327 B |
+| `packages/object-version-control/dist/core.js` | 3,183 B | 1,086 B | 974 B |
+| `packages/object-version-control/dist/core.js.map` | 13,681 B | 3,878 B | 3,426 B |
 | `packages/object-version-control/dist/index.cjs` | 213 B | 158 B | 117 B |
 | `packages/object-version-control/dist/index.d.cts` | 144 B | 101 B | 87 B |
 | `packages/object-version-control/dist/index.d.ts` | 142 B | 100 B | 86 B |
