@@ -159,6 +159,12 @@ export class Core<T> {
     target: HashValue,
     base: HashValue | null
   ): HashValue[] {
+    if (base === null && this.hasCommit(target)) {
+      // A shallow clone can reference parents it does not store.
+      return [...this.collectReachableCommits([target])].filter((hash) =>
+        this.hasCommit(hash)
+      )
+    }
     const hashes = findAncestorsWithin(target, base, (hash) => {
       const commit = this.getCommit(hash)
       return commit.parents

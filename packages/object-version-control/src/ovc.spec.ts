@@ -176,6 +176,146 @@ describe('ObjectVersionControl', () => {
     expect(ovc2.getCurrentData()).toEqual({ key: 'local change' })
   })
 
+  describe('empty repository boundaries', () => {
+    it('should throw when reading the current data before any commit', () => {
+      const ovc = ObjectVersionControl.create()
+      expect(ovc.getHead()).toBeNull()
+      expect(() => ovc.getCurrentData()).toThrow('No head commit')
+    })
+
+    it('should return empty sync items for an empty repository', () => {
+      const ovc = ObjectVersionControl.create()
+      expect(ovc.getShallowSyncItems()).toEqual({ commits: [], snapshots: [] })
+      expect(ovc.getAfterKnownHeadSyncItems(null)).toEqual({
+        commits: [],
+        snapshots: [],
+      })
+      expect(ovc.getAfterKnownHeadSyncItems('unknown-head')).toEqual({
+        commits: [],
+        snapshots: [],
+      })
+    })
+
+    it('should fully clone an empty repository without a head', () => {
+      const ovc = ObjectVersionControl.create<{ key: string }>()
+      const [clone, syncHead] = ovc.fullClone()
+      expect(syncHead).toEqual({ local: null, remote: null })
+      expect(clone.getHead()).toBeNull()
+      expect(() => clone.getCurrentData()).toThrow('No head commit')
+    })
+
+    it('should shallow clone an empty repository without a head', () => {
+      const ovc = ObjectVersionControl.create<{ key: string }>()
+      const [clone, syncHead] = ovc.shallowClone()
+      expect(syncHead).toEqual({ local: null, remote: null })
+      expect(clone.getHead()).toBeNull()
+    })
+
+    it('should shallow clone only the head commit of a non-empty repository', () => {
+      const ovc = ObjectVersionControl.create<{ key: string }>()
+      ovc.commit({ key: 'first' })
+      const headHash = ovc.commit({ key: 'second' })
+      const [clone, syncHead] = ovc.shallowClone()
+      expect(syncHead).toEqual({ local: headHash, remote: headHash })
+      expect(clone.getCurrentData()).toEqual({ key: 'second' })
+    })
+
+    it('should push from an empty repository without moving the remote head', () => {
+      const local = ObjectVersionControl.create<{ key: string }>()
+      const [remote, syncHead] = local.fullClone()
+      const remoteHash = remote.commit({ key: 'remote' })
+
+      // pushAllCommits from an empty local keeps the remote head untouched
+      expect(local.pushAllCommits(remote)).toEqual({
+        local: null,
+        remote: remoteHash,
+      })
+      expect(remote.getCurrentData()).toEqual({ key: 'remote' })
+
+      // push() rejects because the remote head moved since the last sync
+      expect(() => local.push(remote, syncHead)).toThrow(
+        /Cannot push: remote HEAD changed since last sync/
+      )
+    })
+
+    it('should push between two empty repositories', () => {
+      const local = ObjectVersionControl.create<{ key: string }>()
+      const [remote, syncHead] = local.fullClone()
+      expect(local.push(remote, syncHead)).toEqual({
+        local: null,
+        remote: null,
+      })
+      expect(remote.getHead()).toBeNull()
+    })
+
+    it('should pull from an empty repository without moving the local head', () => {
+      const remote = ObjectVersionControl.create<{ key: string }>()
+      const [local, syncHead] = remote.fullClone()
+      const localHash = local.commit({ key: 'local' })
+
+      // pullAllCommits from an empty remote keeps the local head untouched
+      expect(local.pullAllCommits(remote)).toEqual({
+        local: localHash,
+        remote: null,
+      })
+      expect(local.getCurrentData()).toEqual({ key: 'local' })
+
+      // pull() rejects because the local head moved since the last sync
+      expect(() => local.pull(remote, syncHead)).toThrow(
+        /Cannot pull: local HEAD changed since last sync/
+      )
+    })
+
+    it('should pull between two empty repositories', () => {
+      const remote = ObjectVersionControl.create<{ key: string }>()
+      const [local, syncHead] = remote.fullClone()
+      expect(local.pull(remote, syncHead)).toEqual({
+        local: null,
+        remote: null,
+      })
+      expect(local.getHead()).toBeNull()
+    })
+
+    it('should sync an empty clone with later commits from the origin', () => {
+      const origin = ObjectVersionControl.create<{ key: string }>()
+      const [clone, syncHead] = origin.fullClone()
+      const hash = origin.commit({ key: 'first' })
+      expect(clone.pull(origin, syncHead)).toEqual({
+        local: hash,
+        remote: hash,
+      })
+      expect(clone.getCurrentData()).toEqual({ key: 'first' })
+    })
+
+    it('should push multiple commits to a remote that was cloned while empty', () => {
+      const local = ObjectVersionControl.create<{ key: string }>()
+      const [remote, syncHead] = local.fullClone()
+      const first = local.commit({ key: 'first' })
+      const other = local.commit({ key: 'other' })
+      local.checkout(first)
+      const hash = local.commit({ key: 'second' })
+      expect(local.push(remote, syncHead)).toEqual({
+        local: hash,
+        remote: hash,
+      })
+      expect(remote.getCurrentData()).toEqual({ key: 'second' })
+      expect(remote.getSnapshotDataByCommitHash(first)).toEqual({
+        key: 'first',
+      })
+      expect(() => remote.getCommit(other)).toThrow('not found')
+    })
+
+    it('should sync only the available history of a shallow clone', () => {
+      const origin = ObjectVersionControl.create<string>()
+      const [remote, syncHead] = origin.fullClone()
+      origin.commit('first')
+      origin.commit('second')
+      const [shallow] = origin.shallowClone()
+      shallow.push(remote, syncHead)
+      expect(remote.getCurrentData()).toBe('second')
+    })
+  })
+
   it('should throw an error when checking out a non-existent commit', () => {
     const ovc = ObjectVersionControl.create()
     expect(() => ovc.checkout('non-existent')).toThrow()
