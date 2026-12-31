@@ -290,13 +290,29 @@ describe('ObjectVersionControl', () => {
     it('should push multiple commits to a remote that was cloned while empty', () => {
       const local = ObjectVersionControl.create<{ key: string }>()
       const [remote, syncHead] = local.fullClone()
-      local.commit({ key: 'first' })
+      const first = local.commit({ key: 'first' })
+      const other = local.commit({ key: 'other' })
+      local.checkout(first)
       const hash = local.commit({ key: 'second' })
       expect(local.push(remote, syncHead)).toEqual({
         local: hash,
         remote: hash,
       })
       expect(remote.getCurrentData()).toEqual({ key: 'second' })
+      expect(remote.getSnapshotDataByCommitHash(first)).toEqual({
+        key: 'first',
+      })
+      expect(() => remote.getCommit(other)).toThrow('not found')
+    })
+
+    it('should sync only the available history of a shallow clone', () => {
+      const origin = ObjectVersionControl.create<string>()
+      const [remote, syncHead] = origin.fullClone()
+      origin.commit('first')
+      origin.commit('second')
+      const [shallow] = origin.shallowClone()
+      shallow.push(remote, syncHead)
+      expect(remote.getCurrentData()).toBe('second')
     })
   })
 
