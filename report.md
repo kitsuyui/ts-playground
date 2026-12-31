@@ -1,8 +1,8 @@
 # gh-build-size report
 
 - Repository: **kitsuyui/ts-playground**
-- Head: `ff9c5a8f52a76a9502d73e750920d8203b5d1a0f`
-- Generated at: 2026-12-05T09:30:37.760Z
+- Head: `da6b98ec725dbd095b97eba19983995ff7127d94`
+- Generated at: 2026-12-31T10:36:12.248Z
 
 | File | Raw | Gzip | Brotli |
 | --- | ---: | ---: | ---: |
